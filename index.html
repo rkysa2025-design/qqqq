@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قوانين السيرفر - سيرفر ليستر</title>
+    <style>
+/* CSS content from respect_rules.css */
+/*
+    CSS Styles based on https://respect.sa/rules design
+    Colors:
+    - Body Background: rgb(18, 18, 28) or similar dark purple/blue
+    - Text Color: rgb(255, 255, 255)
+    - Primary/Accent Color (Accordion Border/Highlight): rgb(236, 0, 140) (Pink/Magenta)
+    - Secondary Accent Color (Accordion Border/Highlight): rgb(0, 173, 239) (Cyan/Blue)
+    - Accordion Item Background: rgb(27, 27, 40) or similar slightly lighter dark color
+    Font:
+    - Primary Font: 'Almarai', sans-serif (based on user's original file and common Arabic web fonts)
+*/
+
+:root {
+    --color-background: #0A0A0A; /* Deep Black - Base for gradient */
+    --color-surface: #1A1A1A;    /* Dark Gray for cards */
+    --color-text: #F0F0F0;       /* Off-White text */
+    --color-primary: #00FFFF;    /* Neon Cyan/Aqua for accent */
+    --color-secondary: #00FFFF;  /* Neon Cyan/Aqua for secondary accent */
+    --font-family-primary: 'Almarai', sans-serif;
+}
+
+body {
+    background-color: #1A1A1A; /* Dark Gray/Black for realistic theme */
+    background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23222222' fill-opacity='0.4' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zm1 5v1H5z'/%3E%3C/g%3E%3C/svg%3E"); /* Subtle dark pattern */
+    background-attachment: fixed;
+    color: var(--color-text);
+    text-shadow: none;
+    font-family: var(--font-family-primary);
+    direction: rtl;
+    text-align: right;
+    margin: 0;
+    padding: 0;
+}
+
+/* General Layout */
+.rules-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* Header/Title Section */
+.rules-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.rules-header h2 {
+    font-size: 3.5em; /* تعديل حجم الخط */
+    font-weight: 800;
+    color: var(--color-primary); /* استخدام اللون الأساسي */
+    text-shadow: 0 0 10px #00FFFF, 0 0 20px #00FFFF; /* توهج نيون */
+    margin-bottom: 10px;
+}
+
+.rules-header p {
+    font-size: 1.2em;
+    color: #B0B0B0;
+}
+
+/* Rules Grid - Adapting to Accordion Style */
+.rules-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.rule-card {
+    background-color: #222222; /* Darker card background */
+    border-radius: 5px; /* Less rounded corners for a sharper look */
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid transparent; /* Base for border highlight */
+    cursor: pointer;
+}
+
+.rule-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 15px #00FFFF; /* توهج نيون */
+}
+
+/* Simulating Accordion Title/Button */
+.rule-card h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: 700;
+    margin: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rule-card h3 i {
+    margin-left: 15px;
+    color: var(--color-primary);
+}
+
+.rule-number {
+    font-size: 1.5em;
+    font-weight: 800;
+    color: var(--color-secondary);
+    margin-left: 15px;
+}
+
+/* Rule Details (Content) - Hidden by default, will be shown with JS */
+.rule-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+    padding-top: 0;
+}
+
+.rule-card.active .rule-details {
+    max-height: 500px; /* Arbitrary large value */
+    padding-top: 15px;
+}
+
+.rule-details p {
+    margin-top: 10px;
+    color: #D0D0D0;
+}
+
+.rule-details ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+}
+
+.rule-details ul li {
+    padding: 5px 0;
+    position: relative;
+    padding-right: 20px;
+    color: #E8E8E8;
+}
+
+.rule-details ul li::before {
+    content: '✦'; /* Using a star/bullet point */
+    position: absolute;
+    right: 0;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+/* Footer Section */
+.rules-footer {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rules-footer p {
+    color: #B0B0B0;
+    font-size: 1em;
+}
+
+.rules-footer .warning {
+    color: var(--color-primary);
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Customizing the rule-card to mimic the two-color border effect */
+.rule-card:nth-child(odd) {
+    border-right: 5px solid #00FFFF;
+}
+
+.rule-card:nth-child(even) {
+    border-right: 5px solid #00FFFF;
+}
+
+/* Adding the plus/minus icon for accordion functionality */
+.rule-card h3::after {
+    content: '+';
+    font-size: 1.5em;
+    font-weight: 300;
+    transition: transform 0.3s ease;
+}
+
+.rule-card.active h3::after {
+    content: '-';
+    transform: rotate(0deg);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .rules-header h2 {
+        font-size: 2.5em;
+    }
+    .rule-card h3 {
+        font-size: 1.3em;
+    }
+    .rule-number {
+        font-size: 1.3em;
+    }
+}
+</style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <div class="rules-container">
+        <div class="rules-header">
+            <h2>INFINITY</h2>
+            <p>لضمان تجربة لعب عادلة وممتعة للجميع، يرجى اتباع هذه القوانين.</p>
+        </div>
+        
+        <div class="rules-grid">
+            <div class="rule-card">
+                <div class="rule-number">01</div>
+                <h3><i class="fas fa-sync-alt"></i> قوانين الحياة الجديدة - NLR</h3>
+                <p>في حال اغماؤك بشكل كامل لا يمكنك الكلام او الحركة او فعل اي شيئ</p>
+                <div class="rule-details">
+                    <p>في حال تم اسقاطك من قبل شخص و تم انعاشك من قبل مسعفين تستطيع تذكر جميع الاحداث</p>
+                    <p>في حال تم اعطائك ابرة "في العيادة الخاصة" من احد اللاعبين الذين لديهم عداوة معك لا تستطيع تذكر اي شيئ حصل لك ( منها العداوات او الاحداث )</p>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-number">02</div>
+                <h3><i class="fas fa-gamepad"></i> الباور جيمنج - PowerGaming</h3>
+                <p>استخدام الوسائل غير الموجودة في اللعبة للحصول على ميزة</p>
+                <div class="rule-details">
+                    <p>عدم التوافق مع العالم بطريقة معقولة وبشكل واقعي ومنها التالي وهناك الكثير من المواقف والامثلة التي تندرج تحت Powergaming</p>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-number">03</div>
+                <h3><i class="fas fa-heart-broken"></i> الخوف على الحياة - NVL</h3>
+                <p>عدم الخوف بشكل واقعي على حياتك عندما تتعرض للتهديد بالأسلحة</p>
+                <div class="rule-details">
+                    <p>الخوف على الحياة شي اساسي ومهم جدا</p>
+                    <p>مثال: اذا كان هناك اداة تعرض حياتك للخطر يجب عليك الخوف والاستسلام</p>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-number">04</div>
+                <h3><i class="fas fa-brain"></i> الميتا جيمنج - Metagaming</h3>
+                <p>اي معلومة تحصل عليها من بث او دسكورد او مقطع باليوتيوب</p>
+                <div class="rule-details">
+                    <p>كل المعلومات التي تحصل عليها من خارج اللعبة تعتبر مخالفة</p>
+                    <p>يجب عليك الالتزام بما تعرفه شخصيتك فقط داخل اللعبة</p>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-number">05</div>
+                <h3><i class="fas fa-skull-crossbones"></i> القتل العشوائي - RDM</h3>
+                <p>قتل الاشخاص دون سبب أو تهديد بصورة عشوائية</p>
+                <div class="rule-details">
+                    <p>التهديد بدون عداوة يعتبر قتل عشوائي</p>
+                    <p>القتل العشوائي ممنوع ومخالف للنظام العام للسيرفر</p>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-number">06</div>
+                <h3><i class="fas fa-shield-alt"></i> قانون تقدير الحياة - NWL</h3>
+                <p>الحفاظ على حياتك وحياة الآخرين وعدم التهور</p>
+                <div class="rule-details">
+                    <ul>
+                        <li>عدم استهانتك بقتل الأشخاص</li>
+                        <li>عدم مقاومة المجرم أو الشرطة أو أي شخص يحمل سلاح</li>
+                        <li>استعمال حق الدفاع عن النفس عند الضرورة فقط</li>
+                        <li>محاورة اللاعب بشكل جيد والتفاوض معه قبل أي عمل يعرض حياته للخطر</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-number">07</div>
+                <h3><i class="fas fa-car"></i> قوانين القيادة</h3>
+                <p>القيادة يجب أن تكون واقعية تماماً</p>
+                <div class="rule-details">
+                    <ul>
+                        <li>لا سرعة مفرطة بدون سبب</li>
+                        <li>لا قطع إشارات عشوائي</li>
+                        <li>لا تهور بدون داعٍ</li>
+                        <li>مخالفة هذه القوانين = تحذير Power Gaming أو باند</li>
+                        <li>يمنع استخدام حركه رفع الدباب والنط من أي مكان</li>
+                        <li>يتضمن الجسور والجدران والمباني والعوائق التي ترفع الدباب</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-number">08</div>
+                <h3><i class="fas fa-gavel"></i> قوانين الإجرام العامة</h3>
+                <p>قوانين تنظم النشاطات الإجرامية في السيرفر</p>
+                <div class="rule-details">
+                    <ul>
+                        <li>ممنوع ملاحقة العساكر بغرض المضايقات أو التدخل في عملهم</li>
+                        <li>يمنع التحلل أو الخروج من المدينة إلا بعد 15 دقيقة من انتهاء السيناريو</li>
+                        <li>يمنع تكوين عداوة لأسباب بسيطة (مشادة كلامية، حادث سيارة، خطف بدون سبب)</li>
+                        <li>يجب التوجه لمركز الشرطة ورفع شكوى واستكمال الرول بلاي</li>
+                        <li>يمنع الدخول في أي سيناريو إلا إذا كانت معرفة رول بلاي لمدة أسبوع على الأقل</li>
+                        <li>يمنع طلب الخدمات (تاكسي، إسعاف) بقصد الخطف أو القتل أو السرقة</li>
+                        <li>في حال رفع شخص عليك سلاحاً يجب الاستسلام الكامل</li>
+                        <li>يمنع خطف أي شخص في مكان عام أو مزدحم</li>
+                        <li>يمنع خطف معارفك أو أصدقائك من نفس العصابة</li>
+                        <li>ممنوع قتل الأشخاص إذا كانوا ينفذون الأوامر</li>
+                        <li>السرقة مسموحة في الأماكن المشبوهة (مناطق بيع الكوكايين، الجزيرة، أماكن بيع القروش)</li>
+                        <li>مسموح بالترصد في الأماكن المشبوهة ما عدا العيادات الخاصة</li>
+                        <li>إذا أسقطت عسكري أو مجرم يمنع نقله للمستشفى إلا إذا كان من عصابتك</li>
+                        <li>عند تبادل إطلاق النار يمنع حمل شخص بيدك أثناء الاشتباك</li>
+                        <li>ممنوع إعطاء معلومات إجرامية للغرباء إلا بعد معرفة أسبوع كامل</li>
+                        <li>يحق للمواطن سرقة العسكري في سيناريوهات سرقة البنوك أو عند وجود عداوة سابقة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-footer">
+            <p>يحق للفريق اتخاذ الإجراء المناسب لمخالفة القوانين.</p>
+            <p class="warning">التكرار في المخالفات قد يؤدي إلى حظر دائم!</p>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('header.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('header-placeholder').innerHTML = html;
+                    // Re-run the active link logic after header is loaded
+                    const currentLocation = location.href;
+                    const menuItems = document.querySelectorAll('.nav-links a');
+                    menuItems.forEach(item => {
+                        if(item.href.includes(item.id.replace('nav-', ''))) {
+                            item.classList.add('active');
+                        }
+                    });
+                });
+
+            fetch('footer.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('footer-placeholder').innerHTML = html;
+                });
+        });
+    </script>
+    <script>
+// JavaScript content from respect_rules.js
+document.addEventListener('DOMContentLoaded', () => {
+    // Accordion functionality
+    const ruleCards = document.querySelectorAll('.rule-card');
+
+    ruleCards.forEach(card => {
+        card.addEventListener('click', () => {
+            // Toggle the 'active' class on the clicked card
+            card.classList.toggle('active');
+
+            // Close other open cards
+            ruleCards.forEach(otherCard => {
+                if (otherCard !== card && otherCard.classList.contains('active')) {
+                    otherCard.classList.remove('active');
+                }
+            });
+        });
+    });
+
+    // Original header/footer loading logic (assuming header.html and footer.html exist)
+    // If they don't exist, this will fail silently or with a console error, but the main
+    // rules content will still be styled.
+    const headerPlaceholder = document.getElementById('header-placeholder');
+    const footerPlaceholder = document.getElementById('footer-placeholder');
+
+    if (headerPlaceholder) {
+        fetch('header.html')
+            .then(response => {
+                if (!response.ok) throw new Error('header.html not found');
+                return response.text();
+            })
+            .then(html => {
+                headerPlaceholder.innerHTML = html;
+                // Logic to set active link if needed
+                const currentLocation = location.href;
+                const menuItems = document.querySelectorAll('.nav-links a');
+                menuItems.forEach(item => {
+                    if(item.href.includes(item.id.replace('nav-', ''))) {
+                        item.classList.add('active');
+                    }
+                });
+            })
+            .catch(error => console.warn("Could not load header.html:", error.message));
+    }
+
+    if (footerPlaceholder) {
+        fetch('footer.html')
+            .then(response => {
+                if (!response.ok) throw new Error('footer.html not found');
+                return response.text();
+            })
+            .then(html => {
+                footerPlaceholder.innerHTML = html;
+            })
+            .catch(error => console.warn("Could not load footer.html:", error.message));
+    }
+});
+</script>
+</body>
+</html>
